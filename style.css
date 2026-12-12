@@ -1245,9 +1245,9 @@ footer span {
   max-width: 900px;
   margin: 40px auto 0;
   padding: 24px 28px;
-  color: #fff;
-  background: linear-gradient(135deg, var(--red-bright), var(--red-dark));
-  border-radius: 16px;
+  background: linear-gradient(165deg, var(--panel), var(--panel-deep));
+  border: 1px solid var(--red-glow);
+  border-radius: 14px;
 }
 
 .tax-badge {
@@ -1257,11 +1257,12 @@ footer span {
   justify-content: center;
   width: 92px;
   height: 92px;
-  color: var(--red-dark);
+  color: #fff;
   font-size: 1.75rem;
   font-weight: 800;
-  background: #fff;
   border-radius: 50%;
+  background: linear-gradient(135deg, var(--red-bright), var(--red-dark));
+  box-shadow: 0 5px 12px rgba(179, 18, 26, 0.28);
 }
 
 .tax-title {
@@ -1273,9 +1274,12 @@ footer span {
 
 .tax-note p {
   margin: 0;
+  color: var(--text-muted);
   font-size: 1rem;
   line-height: 1.5;
 }
+
+.tax-note p strong { color: var(--text-main); }
 
 @media (max-width: 600px) {
   .tax-note { gap: 14px; margin-top: 32px; padding: 18px 16px; }
