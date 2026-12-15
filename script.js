@@ -1,28 +1,55 @@
-// Hamburger menu toggle
+// Hamburger menu toggle (con stato per gli screen reader; Esc chiude il menu)
 const hamburger = document.querySelector('.hamburger');
 const navLinks = document.querySelector('.nav-links');
 
-if (hamburger && navLinks) {
-  hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navLinks.classList.toggle('open');
-  });
+function setMenu(open) {
+  hamburger.classList.toggle('active', open);
+  navLinks.classList.toggle('open', open);
+  hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  hamburger.setAttribute('aria-label', open ? 'Chiudi menu' : 'Apri menu');
+}
 
-  navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('active');
-      navLinks.classList.remove('open');
-    });
+if (hamburger && navLinks) {
+  hamburger.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+      setMenu(false);
+      hamburger.focus();
+    }
   });
 }
 
-// FAQ accordion
+// FAQ accordion (aria-expanded / aria-controls sui pulsanti)
+const faqItems = Array.from(document.querySelectorAll('.faq-item'));
+faqItems.forEach((item, i) => {
+  const btn = item.querySelector('.faq-question');
+  const answer = item.querySelector('.faq-answer');
+  if (!btn || !answer) return;
+  btn.id = btn.id || 'faq-domanda-' + i;
+  answer.id = answer.id || 'faq-risposta-' + i;
+  btn.setAttribute('aria-controls', answer.id);
+  answer.setAttribute('role', 'region');
+  answer.setAttribute('aria-labelledby', btn.id);
+  const icon = btn.querySelector('.icon');
+  if (icon) icon.setAttribute('aria-hidden', 'true');
+});
+
+function syncFaq() {
+  faqItems.forEach(item => {
+    const btn = item.querySelector('.faq-question');
+    if (btn) btn.setAttribute('aria-expanded', item.classList.contains('active') ? 'true' : 'false');
+  });
+}
+syncFaq();
+
 document.querySelectorAll('.faq-question').forEach(btn => {
   btn.addEventListener('click', () => {
     const item = btn.closest('.faq-item');
     const wasActive = item.classList.contains('active');
     document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
     if (!wasActive) item.classList.add('active');
+    syncFaq();
   });
 });
 
@@ -30,6 +57,7 @@ document.querySelectorAll('.faq-question').forEach(btn => {
 function openFaqItem(item) {
   document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
   item.classList.add('active');
+  syncFaq();
 }
 
 document.querySelectorAll('a.guarantee-link').forEach(link => {

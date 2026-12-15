@@ -3,17 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://www.facebook.com https://connect.facebook.net; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://www.facebook.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#0a0808">
 <title>Cookie Policy | Lorenzo Rizzi - Dietista Sportivo</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-labelledby="cookieTitle">
+  <div class="cookie-banner-inner">
+    <div class="cookie-banner-text">
+      <h3 id="cookieTitle">Questo sito web utilizza i cookie</h3>
+      <p>Utilizziamo i cookie per personalizzare contenuti ed annunci, per fornire funzionalità dei social media e per analizzare il nostro traffico. Condividiamo inoltre informazioni sul modo in cui utilizza il nostro sito con i nostri partner che si occupano di analisi dei dati web, pubblicità e social media, i quali potrebbero combinarle con altre informazioni che ha fornito loro o che hanno raccolto dal suo utilizzo dei loro servizi. Questo sito utilizza diversi tipi di cookie. Alcuni cookie sono collocati da servizi di terzi che compaiono sulle nostre pagine. <a href="cookie-policy.html" class="cookie-policy-link">Dichiarazione cookie</a></p>
+    </div>
+    <div class="cookie-banner-actions">
+      <button type="button" class="btn btn-outline" id="cookieReject">Rifiuta</button>
+      <button type="button" class="btn btn-primary" id="cookieAccept">Accetta</button>
+    </div>
+  </div>
+</div>
+
 <!-- NAVBAR -->
 <header class="navbar">
   <div class="nav-inner">
     <a href="index.html" class="logo"><img src="images/logo-sm.webp" alt="Lorenzo Rizzi" class="logo-img"></a>
-    <nav class="nav-links">
+    <nav class="nav-links" id="navLinks" aria-label="Principale">
       <a href="index.html#hero">Home</a>
       <a href="index.html#chi-sono">Chi Sono</a>
       <a href="index.html#servizi">Servizi</a>
@@ -22,7 +40,7 @@
       <a href="index.html#faq">FAQ</a>
       <a href="index.html#contatti">Contatti</a>
     </nav>
-    <button class="hamburger" aria-label="Apri menu">
+    <button class="hamburger" aria-label="Apri menu" aria-expanded="false" aria-controls="navLinks">
       <span></span>
       <span></span>
       <span></span>
@@ -30,6 +48,7 @@
   </div>
 </header>
 
+<main id="contenuto" tabindex="-1">
 <!-- HERO -->
 <section class="offer-hero">
   <div class="container">
@@ -60,8 +79,8 @@
 
     <div class="offer-block reveal">
       <h2>Dettaglio dei Cookie di Terze Parti</h2>
-      <p><strong>Google Analytics</strong> (Google Ireland Ltd.) — cookie statistici che raccolgono informazioni in forma aggregata su pagine visitate e pulsanti cliccati, per capire come viene utilizzato il sito. Durata indicativa: fino a 2 anni. Informativa del fornitore: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</p>
-      <p><strong>Meta Pixel</strong> (Meta Platforms Ireland Ltd.) — cookie di misurazione collegato a Meta (Facebook/Instagram) che permette di capire quali visitatori arrivano dai social e quali pulsanti del sito vengono premuti. Durata indicativa: fino a 90 giorni. Informativa del fornitore: <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">facebook.com/privacy/policy</a>.</p>
+      <p><strong>Google Analytics</strong> (Google Ireland Ltd.) — cookie statistici che raccolgono informazioni in forma aggregata su pagine visitate e pulsanti cliccati, per capire come viene utilizzato il sito. Durata indicativa: fino a 2 anni. Informativa del fornitore: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.</p>
+      <p><strong>Meta Pixel</strong> (Meta Platforms Ireland Ltd.) — cookie di misurazione collegato a Meta (Facebook/Instagram) che permette di capire quali visitatori arrivano dai social e quali pulsanti del sito vengono premuti. Durata indicativa: fino a 90 giorni. Informativa del fornitore: <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">facebook.com/privacy/policy</a>.</p>
       <p>Questi fornitori possono trasferire i dati raccolti verso paesi al di fuori dello Spazio Economico Europeo (ad esempio gli Stati Uniti); il trasferimento avviene sulla base delle garanzie previste dalla normativa vigente (Clausole Contrattuali Standard approvate dalla Commissione Europea).</p>
     </div>
 
@@ -69,7 +88,7 @@
       <h2>Come Gestire o Revocare il Consenso</h2>
       <p>Puoi accettare o rifiutare i cookie non necessari tramite il banner mostrato alla prima visita. Se in seguito vuoi modificare la scelta effettuata, puoi farlo in qualsiasi momento con il pulsante qui sotto: il banner verrà mostrato nuovamente e nessun cookie di analisi o misurazione verrà installato finché non presterai nuovamente il consenso.</p>
       <p><button type="button" class="btn btn-outline cookie-preferences-link">Gestisci le tue preferenze cookie</button></p>
-      <p>Puoi inoltre disabilitare o cancellare i cookie in qualsiasi momento dalle impostazioni del tuo browser, oppure utilizzare gli strumenti di opt-out messi a disposizione dai singoli fornitori (ad esempio il <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">componente di disattivazione di Google Analytics</a>).</p>
+      <p>Puoi inoltre disabilitare o cancellare i cookie in qualsiasi momento dalle impostazioni del tuo browser, oppure utilizzare gli strumenti di opt-out messi a disposizione dai singoli fornitori (ad esempio il <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">componente di disattivazione di Google Analytics</a>).</p>
     </div>
 
     <div class="offer-block reveal">
@@ -79,6 +98,8 @@
 
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="container">
@@ -90,20 +111,6 @@
     </div>
   </div>
 </footer>
-
-<!-- COOKIE BANNER -->
-<div class="cookie-banner" id="cookieBanner">
-  <div class="cookie-banner-inner">
-    <div class="cookie-banner-text">
-      <h3>Questo sito web utilizza i cookie</h3>
-      <p>Utilizziamo i cookie per personalizzare contenuti ed annunci, per fornire funzionalità dei social media e per analizzare il nostro traffico. Condividiamo inoltre informazioni sul modo in cui utilizza il nostro sito con i nostri partner che si occupano di analisi dei dati web, pubblicità e social media, i quali potrebbero combinarle con altre informazioni che ha fornito loro o che hanno raccolto dal suo utilizzo dei loro servizi. Questo sito utilizza diversi tipi di cookie. Alcuni cookie sono collocate da servizi di terzi che compaiono sulle nostre pagine. <a href="cookie-policy.html" class="cookie-policy-link">Dichiarazione cookie</a></p>
-    </div>
-    <div class="cookie-banner-actions">
-      <button type="button" class="btn btn-outline" id="cookieReject">Rifiuta</button>
-      <button type="button" class="btn btn-primary" id="cookieAccept">Accetta</button>
-    </div>
-  </div>
-</div>
 
 <script src="script.js"></script>
 </body>
