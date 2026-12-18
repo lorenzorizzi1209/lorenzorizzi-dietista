@@ -312,7 +312,8 @@ document.querySelectorAll('.cookie-preferences-link').forEach(link => {
       clearInterval(timerId);
       // finito il timer: la sezione sparisce e i prezzi passano a quelli nuovi
       if (!isNaN(deadline)) {
-        document.querySelectorAll('[data-price-after]').forEach(el => { el.textContent = el.dataset.priceAfter; });
+        // il testo dei nuovi prezzi è fisso, scritto da noi nell'HTML
+        document.querySelectorAll('[data-price-after]').forEach(el => { el.innerHTML = el.dataset.priceAfter; });
       }
       return;
     }
