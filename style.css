@@ -815,6 +815,22 @@ footer span {
   margin-bottom: 16px;
 }
 
+.offer-block ul {
+  margin: 0 0 16px;
+  padding-left: 22px;
+  list-style: disc;
+  color: var(--text-muted);
+}
+
+.offer-block li {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.offer-block li::marker { color: var(--red-text); }
+.offer-block strong { color: var(--text-main); }
+.offer-block a { color: var(--red-text); text-decoration: underline; text-underline-offset: 3px; }
+
 /* Sezioni della pagina unica (Come funziona / Costi) */
 .offer-content.includes {
   background: var(--black-soft);
