@@ -310,6 +310,10 @@ document.querySelectorAll('.cookie-preferences-link').forEach(link => {
     if (isNaN(deadline) || left <= 0) {
       promo.style.display = 'none';
       clearInterval(timerId);
+      // finito il timer: la sezione sparisce e i prezzi passano a quelli nuovi
+      if (!isNaN(deadline)) {
+        document.querySelectorAll('[data-price-after]').forEach(el => { el.textContent = el.dataset.priceAfter; });
+      }
       return;
     }
     const s = Math.floor(left / 1000);
